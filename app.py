@@ -187,6 +187,7 @@ with tab_search:
                     st.session_state.history.insert(0, data)
                     st.session_state.latest = data
                     st.toast("スプレッドシートに記録しました！")
+                    st.rerun()
                 except Exception as e:
                     st.error(f"解析・保存に失敗しました: {e}")
 
