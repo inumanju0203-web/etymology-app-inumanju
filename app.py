@@ -199,7 +199,7 @@ def render_etym_card(item: dict):
 # ==========================================
 # メインUI
 # ==========================================
-st.title("🌱 語源ノート")
+st.title("語源ノート")
 
 api_key = st.secrets.get("GEMINI_API_KEY", os.environ.get("GEMINI_API_KEY", ""))
 
