@@ -33,12 +33,12 @@ def load_history():
         items = []
         for r in reversed(rows):  # 新しい順に表示
             items.append({
-                "word": r.get("word", ""),
-                "meaning": r.get("meaning", ""),
+                "word": str(r.get("word", "")).strip(),
+                "meaning": str(r.get("meaning", "")).strip(),
                 "parts": json.loads(r.get("parts_json", "[]") or "[]"),
-                "story": r.get("story", ""),
+                "story": str(r.get("story", "")).strip(),
                 "related": json.loads(r.get("related_json", "[]") or "[]"),
-                "saved_at": str(r.get("saved_at", "")),
+                "saved_at": str(r.get("saved_at", "")).strip(),
             })
         return items
     except Exception as e:
@@ -59,7 +59,7 @@ def save_word_to_sheet(data: dict):
 
 
 # ==========================================
-# パステルCSS（スマホ最適化）
+# パステルCSS（スマホ最適化・ダークモード対策済み）
 # ==========================================
 st.markdown(
     """
@@ -68,29 +68,55 @@ st.markdown(
 
 .stApp, h1, h2, h3, p, label, input, button, div {
     font-family: 'Zen Maru Gothic', sans-serif !important;
+    color: #334155 !important;
 }
 .stAppDeployButton, footer { display: none !important; }
 
 .etym-card {
-    background: #FFFFFF;
-    border: 1.5px solid #DCE5F0;
+    background: #FFFFFF !important;
+    border: 1.5px solid #DCE5F0 !important;
     border-radius: 18px;
     padding: 18px;
     margin: 12px 0;
     box-shadow: 0 4px 12px rgba(123, 167, 225, 0.12);
 }
-.etym-word { font-size: 26px; font-weight: 700; color: #334155; margin-bottom: 4px; }
-.etym-meaning { font-size: 15px; color: #5E8AC7; font-weight: 700; margin-bottom: 12px; }
+.etym-word {
+    font-size: 26px;
+    font-weight: 700;
+    color: #334155 !important;
+    margin-bottom: 4px;
+}
+.etym-meaning {
+    font-size: 15px;
+    color: #5E8AC7 !important;
+    font-weight: 700;
+    margin-bottom: 12px;
+}
 .part-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
 .part-tag { display: inline-flex; flex-direction: column; align-items: center; padding: 6px 14px; border-radius: 14px; font-size: 13px; }
-.part-prefix { background: #E8F4FD; border: 1px solid #B6D8F2; color: #2B5B84; }
-.part-root   { background: #FEF3C7; border: 1px solid #FCD34D; color: #92400E; }
-.part-suffix { background: #E6F6EC; border: 1px solid #A7E3BE; color: #1E6B42; }
+.part-prefix { background: #E8F4FD !important; border: 1px solid #B6D8F2 !important; color: #2B5B84 !important; }
+.part-root   { background: #FEF3C7 !important; border: 1px solid #FCD34D !important; color: #92400E !important; }
+.part-suffix { background: #E6F6EC !important; border: 1px solid #A7E3BE !important; color: #1E6B42 !important; }
 .part-text { font-weight: 700; font-size: 15px; }
 .part-mean { font-size: 11px; }
-.etym-story { background: #F4F7FA; border-radius: 12px; padding: 10px 14px; font-size: 13.5px; color: #334155; line-height: 1.5; margin-bottom: 12px; }
+.etym-story {
+    background: #F4F7FA !important;
+    border-radius: 12px;
+    padding: 10px 14px;
+    font-size: 13.5px;
+    color: #334155 !important;
+    line-height: 1.5;
+    margin-bottom: 12px;
+}
 .related-wrap { display: flex; flex-wrap: wrap; gap: 6px; }
-.related-pill { background: #F0F4F8; color: #4A6FA5; padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; }
+.related-pill {
+    background: #F0F4F8 !important;
+    color: #4A6FA5 !important;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+}
 
 .stButton > button[kind="primary"] {
     background: linear-gradient(135deg, #7BA7E1 0%, #9BBCE8 100%) !important;
@@ -99,6 +125,10 @@ st.markdown(
     border-radius: 14px !important;
     box-shadow: 0 3px 0 #5E8AC7 !important;
     font-weight: 700 !important;
+}
+.stButton > button[kind="primary"] p,
+.stButton > button[kind="primary"] div {
+    color: #FFFFFF !important;
 }
 </style>
 """,
@@ -203,5 +233,5 @@ with tab_history:
         st.info("まだ記録がありません。タブ1で単語を調べてみましょう！")
     else:
         for h in st.session_state.history:
-            with st.expander(f"**{h['word']}** — {h['meaning']}  ({h.get('saved_at', '')})"):
+            with st.expander(f"{h['word']} — {h['meaning']}  ({h.get('saved_at', '')})"):
                 render_etym_card(h)
